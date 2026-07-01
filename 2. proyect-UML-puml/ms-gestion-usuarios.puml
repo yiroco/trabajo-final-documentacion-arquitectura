@@ -1,0 +1,55 @@
+@startuml
+title C4 – Nivel 4 (Código) ms-usuarios
+
+package "controller" {
+  class UsuarioController
+}
+
+package "service" {
+  interface UsuarioService
+  class UsuarioServiceImpl
+}
+
+package "dto" {
+  class UsuarioRequest
+  class UsuarioResponse
+}
+
+package "mapper" {
+  interface UsuarioMapper
+}
+
+package "repository" {
+  interface UsuarioRepository
+}
+
+package "entity" {
+  class UsuarioEntity
+  enum Rol
+}
+
+package "exception" {
+  class ResourceNotFoundException
+}
+
+UsuarioController --> UsuarioService
+
+UsuarioService <|.. UsuarioServiceImpl
+
+UsuarioController --> UsuarioRequest
+UsuarioController --> UsuarioResponse
+
+UsuarioServiceImpl --> UsuarioRepository
+UsuarioServiceImpl --> UsuarioMapper
+UsuarioServiceImpl --> UsuarioEntity
+UsuarioServiceImpl --> ResourceNotFoundException
+
+UsuarioMapper --> UsuarioRequest
+UsuarioMapper --> UsuarioResponse
+UsuarioMapper --> UsuarioEntity
+
+UsuarioRepository --> UsuarioEntity
+
+UsuarioEntity --> Rol
+
+@enduml

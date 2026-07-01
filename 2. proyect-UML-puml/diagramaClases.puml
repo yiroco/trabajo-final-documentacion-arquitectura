@@ -1,0 +1,86 @@
+@startuml
+
+title ms-usuarios | Diagrama de Clases
+
+class UsuarioController {
+    +registrarUsuario()
+    +obtenerUsuario()
+    +actualizarUsuario()
+    +eliminarUsuario()
+}
+
+class UsuarioFacade {
+    +registrarUsuario()
+    +obtenerUsuario()
+    +actualizarUsuario()
+    +eliminarUsuario()
+}
+
+class UsuarioService {
+    +registrarUsuario()
+    +obtenerUsuario()
+    +actualizarUsuario()
+    +eliminarUsuario()
+    +validarCorreo()
+}
+
+class UsuarioRepository {
+    +save()
+    +findById()
+    +findByCorreo()
+    +delete()
+}
+
+class UsuarioMapper {
+    +toDto()
+    +toEntity()
+}
+
+class UsuarioDto {
+    -id : Long
+    -nombres : String
+    -apellidos : String
+    -correo : String
+    -rol : Rol
+}
+
+class UsuarioEntity {
+    -id : Long
+    -nombres : String
+    -apellidos : String
+    -correo : String
+    -password : String
+    -rol : Rol
+}
+
+enum Rol {
+    CLIENTE
+    VENDEDOR
+    COMERCIAL
+    LOGISTICO
+    ADMINISTRADOR
+}
+
+class SecurityConfig
+
+class GlobalExceptionHandler
+
+UsuarioController --> UsuarioFacade
+UsuarioFacade --> UsuarioService
+UsuarioService --> UsuarioRepository
+UsuarioService --> UsuarioMapper
+
+UsuarioMapper --> UsuarioDto
+UsuarioMapper --> UsuarioEntity
+
+UsuarioRepository --> UsuarioEntity
+
+UsuarioDto --> Rol
+UsuarioEntity --> Rol
+
+UsuarioController ..> GlobalExceptionHandler
+UsuarioService ..> GlobalExceptionHandler
+
+SecurityConfig ..> UsuarioController
+
+@enduml

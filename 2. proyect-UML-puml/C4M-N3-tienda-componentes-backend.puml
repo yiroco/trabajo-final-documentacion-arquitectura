@@ -1,0 +1,51 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title C3 – ms-usuarios | Diagrama de Componentes - Spring Boot - Layered Architecture - 9L
+
+Container_Boundary(msUsuarios, "ms-usuarios") {
+
+    Component(controller, "UsuarioController", "REST Controller", "Expone endpoints para gestión de usuarios")
+
+    Component(facade, "UsuarioFacade", "Facade", "Punto de acceso a los casos de uso de usuarios")
+
+    Component(service, "UsuarioService", "Service", "Orquesta la lógica de negocio de usuarios")
+
+    Component(dto, "UsuarioDto", "DTO", "Data Transfer Object")
+
+    Component(mapper, "UsuarioMapper", "Mapper", "Mapper de Entity a DTO y viceversa")
+
+    Component(entity, "UsuarioEntity", "Entity", "Entidad de persistencia de usuarios")
+
+    Component(repository, "UsuarioRepository", "Repository", "Contrato de persistencia")
+
+    Component(exception, "GlobalExceptionHandler", "Exception", "Excepciones globales")
+
+    Component(config, "SecurityConfig", "Configuration", "Configuraciones de seguridad JWT y CORS")
+
+}
+
+Rel(controller, facade, "Invoca")
+
+Rel(facade, service, "Usa")
+Rel(facade, dto, "Usa")
+
+Rel(service, dto, "Usa")
+Rel(service, mapper, "Usa")
+Rel(service, entity, "Usa")
+Rel(service, repository, "Persiste mediante")
+
+Rel(mapper, dto, "Usa")
+Rel(mapper, entity, "Usa")
+
+Rel(repository, entity, "Usa")
+
+Rel(controller, exception, "Lanza")
+Rel(facade, exception, "Lanza")
+Rel(service, exception, "Lanza")
+Rel(repository, exception, "Lanza")
+
+Rel(config, facade, "Configura acceso")
+Rel(config, controller, "Protege endpoints")
+
+@enduml

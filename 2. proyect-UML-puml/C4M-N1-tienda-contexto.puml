@@ -1,0 +1,39 @@
+@startuml
+'!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!includeurl C4P/C4_Context.puml
+
+title Identificación de Actores y Límites del Sistema\nShopNow tienda de ropa.
+
+' Actores
+Person(cliente, "Cliente", "Compra productos online")
+Person(admin, "Administrador", "Administra y supervisa la plataforma")
+Person(logistico, "Logístico", "Gestiona inventario y despacho de pedidos")
+Person(vendedor, "Vendedor", "Registra pedidos, consulta stock y registra cobros en tienda física")
+Person(comercial, "Comercial", "Gestiona catálogo, promociones y supervisa ventas")
+
+
+' Sistema principal
+System(shopNow, "ShopNow", "Plataforma de tienda online e híbrida para compras, pagos, inventario y logística")
+
+' Sistemas externos
+System_Ext(pasarelaPagos, "Pasarela de Pagos", "Procesa pagos de forma segura")
+System_Ext(proveedorNotif, "Proveedor de Notificaciones", "Envía alertas por Email/SMS/WhatsApp")
+System_Ext(sistemaLogistica, "Proveedor de Delivery", "Gestiona envíos y seguimiento de pedidos")
+
+' Relaciones de actores
+Rel(cliente, shopNow, "Compra productos y realiza pagos")
+Rel(vendedor, shopNow, "Registra pedidos y cobros en tienda física")
+Rel(comercial, shopNow, "Gestiona catálogo y promociones")
+Rel(admin, shopNow, "Administra y monitorea la plataforma")
+Rel(logistico, shopNow, "Gestiona inventario y despacho")
+
+' Relaciones con sistemas externos
+Rel(shopNow, pasarelaPagos, "Procesa pagos", "HTTPS")
+Rel(shopNow, proveedorNotif, "Envía notificaciones de pedidos")
+Rel(shopNow, sistemaLogistica, "Coordina envíos y tracking")
+
+SHOW_LEGEND()
+@enduml

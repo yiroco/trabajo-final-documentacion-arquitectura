@@ -1,0 +1,74 @@
+@startuml
+title Realizar Pedido - JWT Centralizado en API Gateway
+
+actor Cliente
+
+participant ConfirmaPedidoPageComponent
+participant PedidoFacade
+participant PedidoApiService
+
+participant JwtAuthenticationFilter
+participant APIGateway
+
+participant PedidoController
+participant PedidoFacadeBackend
+participant PedidoService
+participant PedidoRepository
+
+database PostgreSQL
+
+Cliente -> ConfirmaPedidoPageComponent : Confirmar compra
+
+ConfirmaPedidoPageComponent -> PedidoFacade : realizarPedido()
+
+PedidoFacade -> PedidoApiService : createPedido()
+
+PedidoApiService -> JwtAuthenticationFilter : HTTP POST + JWT
+
+JwtAuthenticationFilter -> JwtAuthenticationFilter : Validar token
+
+alt Token válido
+
+    JwtAuthenticationFilter -> APIGateway : Solicitud autenticada
+
+    APIGateway -> PedidoController : POST /pedidos
+
+    PedidoController -> PedidoFacadeBackend : create()
+
+    PedidoFacadeBackend -> PedidoService : create()
+
+    PedidoService -> PedidoRepository : save(pedido)
+
+    PedidoRepository -> PostgreSQL : INSERT Pedido
+
+    PostgreSQL --> PedidoRepository : OK
+
+    PedidoRepository --> PedidoService : Pedido guardado
+
+    PedidoService --> PedidoFacadeBackend : idPedido
+
+    PedidoFacadeBackend --> PedidoController : idPedido
+
+    PedidoController --> APIGateway : HTTP 201
+
+    APIGateway --> PedidoApiService : HTTP 201
+
+    PedidoApiService --> PedidoFacade : Pedido registrado
+
+    PedidoFacade --> ConfirmaPedidoPageComponent : Confirmación
+
+    ConfirmaPedidoPageComponent --> Cliente : Pedido exitoso
+
+else Token inválido
+
+    JwtAuthenticationFilter --> PedidoApiService : HTTP 401 Unauthorized
+
+    PedidoApiService --> PedidoFacade : Error autenticación
+
+    PedidoFacade --> ConfirmaPedidoPageComponent : Mostrar error
+
+    ConfirmaPedidoPageComponent --> Cliente : Acceso denegado
+
+end
+
+@enduml

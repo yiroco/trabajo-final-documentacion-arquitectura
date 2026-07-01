@@ -1,0 +1,17 @@
+ms-usuarios
+└── src/main/java
+    └── pe.edu.galaxy.training.java.ms
+
+        ├── controller
+        │   └── UsuarioController
+        │
+        ├── service
+        │   ├── UsuarioService
+        │   └── impl
+        │       └── UsuarioServiceImpl
+        │
+        ├── repository
+        │   └── UsuarioRepository
+        │
+        ├── entity
+        │   ├── Usuario

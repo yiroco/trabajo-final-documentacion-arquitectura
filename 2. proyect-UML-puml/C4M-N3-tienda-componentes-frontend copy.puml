@@ -1,0 +1,43 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title C3 – app-shopnow-web (Angular) | Diagrama de Componentes
+
+Container_Boundary(appWeb, "app-shopnow-web", "Angular SPA") {
+
+    Component(usuarioPage, "UsuarioPageComponent", "Angular Component", "Pantalla de gestión de usuarios")
+
+    Component(usuarioForm, "UsuarioFormComponent", "Angular Component", "Registro y edición de usuarios")
+
+    Component(usuarioFacade, "UsuarioFacade", "Angular Service", "Orquesta los casos de uso del frontend")
+
+    Component(usuarioApi, "UsuarioApiService", "HttpClient Service", "Comunicación REST con ms-usuarios")
+
+    Component(usuarioDto, "UsuarioDto", "Model/DTO", "Representa los datos intercambiados con el backend")
+
+    Component(authFacade, "AuthFacade", "Angular Service", "Gestión de autenticación")
+
+    Component(authInterceptor, "AuthInterceptor", "HTTP Interceptor", "Adjunta JWT a las solicitudes")
+
+    Component(errorInterceptor, "ErrorInterceptor", "HTTP Interceptor", "Manejo centralizado de errores")
+
+    Component(authGuard, "AuthGuard", "Route Guard", "Protege rutas autenticadas")
+
+}
+
+Rel(usuarioPage, usuarioFacade, "Usa")
+Rel(usuarioForm, usuarioFacade, "Usa")
+
+Rel(usuarioFacade, usuarioDto, "Usa")
+Rel(usuarioFacade, usuarioApi, "Consume API")
+
+Rel(usuarioApi, usuarioDto, "Mapea")
+
+Rel(authFacade, usuarioApi, "Configura sesión")
+
+Rel(authInterceptor, usuarioApi, "Intercepta")
+Rel(errorInterceptor, usuarioApi, "Intercepta")
+
+Rel(authGuard, authFacade, "Valida sesión")
+
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+title Realizar Pedido
+
+actor Cliente
+
+participant CheckoutPageComponent
+participant PedidoFacade
+participant PedidoApiService
+participant AuthInterceptor
+
+participant PedidoController
+participant PedidoFacadeBackend
+participant PedidoService
+participant PedidoRepository
+
+database PostgreSQL
+
+Cliente -> CheckoutPageComponent : Confirmar compra
+
+CheckoutPageComponent -> PedidoFacade : realizarPedido()
+
+PedidoFacade -> PedidoApiService : createPedido()
+
+PedidoApiService -> AuthInterceptor : HTTP POST /pedidos
+
+AuthInterceptor -> PedidoController : POST + JWT
+
+PedidoController -> PedidoFacadeBackend : create()
+
+PedidoFacadeBackend -> PedidoService : create()
+
+PedidoService -> PedidoRepository : save(pedido)
+
+PedidoRepository -> PostgreSQL : INSERT Pedido
+
+PostgreSQL --> PedidoRepository : Pedido guardado
+
+PedidoRepository --> PedidoService : Pedido
+
+PedidoService --> PedidoFacadeBackend : idPedido
+
+PedidoFacadeBackend --> PedidoController : idPedido
+
+PedidoController --> PedidoApiService : HTTP 201 Created
+
+PedidoApiService --> PedidoFacade : Pedido registrado
+
+PedidoFacade --> CheckoutPageComponent : Confirmación
+
+CheckoutPageComponent --> Cliente : Mostrar pedido exitoso
+
+@enduml

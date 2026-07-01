@@ -1,0 +1,76 @@
+@startuml
+!define C4P https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master
+!includeurl C4P/C4_Container.puml
+
+title ShopNow - C2 Diagrama de Contenedores
+
+Person(cliente, "Cliente")
+Person(admin, "Administrador")
+Person(logistico, "Logistico")
+Person(vendedor, "Vendedor")
+Person(comercial, "Comercial")
+
+System_Boundary(shopNow, "ShopNow") {
+
+    Container(webApp, "Tienda Web", "Angular ","Portal web")
+
+    Container(webInternaApp, "Sistema Web", "Angular ","Sistema interno")
+
+    Container(apiSeguridad, "API Seguridad", "Spring Security","Autenticacion y emision de token")
+
+    Container(apiGateway, "API Gateway", "Spring Cloud Gateway","Punto de entrada a ms")
+
+    Container(msUsuarios, "ms-usuarios", "Spring Boot","Usuarios y roles")
+
+    Container(msCatalogo, "ms-catalogo", "Spring Boot","Catalogo de productos")
+
+    Container(msPedidos, "ms-pedidos", "Spring Boot","Gestion de pedidos")
+
+    Container(msInventario, "ms-inventario", "Spring Boot","Control de stock")
+
+    Container(msPagos, "ms-pagos", "Spring Boot","Gestion de pagos")
+
+    Container(msLogistica, "ms-logistica", "Spring Boot","Gestion de envios")
+
+    ContainerDb(dbShopNow, "ShopNow DB", "PostgreSQL","Base de datos")
+
+    ContainerDb(dbUsuarios, "DB Usuarios", "PostgreSQL","Base de datos")
+
+    ContainerDb(dbPagos, "DB Pagos", "PostgreSQL","Base de datos")
+
+}
+
+System_Ext(pasarelaPagos, "Pasarela de Pagos")
+System_Ext(proveedorNotif, "Proveedor de Notificaciones")
+System_Ext(proveedorDelivery, "Proveedor de Delivery")
+
+Rel(cliente, webApp, "Usa")
+Rel(vendedor, webInternaApp, "Usa")
+Rel(comercial, webInternaApp, "Usa")
+Rel(logistico, webInternaApp, "Usa")
+Rel(admin, webInternaApp, "Administra")
+
+Rel(webApp, apiSeguridad, "Login")
+Rel(webInternaApp, apiSeguridad, "Login")
+Rel(apiSeguridad, apiGateway, "Consume API")
+
+Rel(apiSeguridad, msUsuarios, "valida usuario y credenciales")
+Rel(apiGateway, msCatalogo, "Rutea")
+Rel(apiGateway, msPedidos, "Rutea")
+Rel(apiGateway, msInventario, "Rutea")
+Rel(apiGateway, msPagos, "Rutea")
+Rel(apiGateway, msLogistica, "Rutea")
+
+Rel(msUsuarios, dbUsuarios, "Lee/Escribe")
+Rel(msCatalogo, dbShopNow, "Lee/Escribe")
+Rel(msPedidos, dbShopNow, "Lee/Escribe")
+Rel(msInventario, dbShopNow, "Lee/Escribe")
+Rel(msPagos, dbPagos, "Lee/Escribe")
+Rel(msLogistica, dbShopNow, "Lee/Escribe")
+
+Rel(msPagos, pasarelaPagos, "Procesa pagos")
+Rel(msPedidos, proveedorNotif, "Envia notificaciones")
+Rel(msLogistica, proveedorDelivery, "Coordina envios")
+
+SHOW_LEGEND()
+@enduml

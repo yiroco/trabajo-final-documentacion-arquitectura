@@ -1,0 +1,47 @@
+@startuml
+title Registrar Usuario - Frontend + Backend
+
+actor Usuario
+
+participant UsuarioPageComponent
+participant UsuarioFacade
+participant UsuarioApiService
+participant UsuarioController
+participant UsuarioFacadeBackend
+participant UsuarioService
+participant UsuarioRepository
+database PostgreSQL
+
+Usuario -> UsuarioPageComponent : Completa formulario
+
+UsuarioPageComponent -> UsuarioFacade : registrarUsuario()
+
+UsuarioFacade -> UsuarioApiService : createUsuario()
+
+UsuarioApiService -> UsuarioController : POST /api/v1/usuarios
+
+UsuarioController -> UsuarioFacadeBackend : create()
+
+UsuarioFacadeBackend -> UsuarioService : create()
+
+UsuarioService -> UsuarioRepository : save()
+
+UsuarioRepository -> PostgreSQL : INSERT Usuario
+
+PostgreSQL --> UsuarioRepository : OK
+
+UsuarioRepository --> UsuarioService
+
+UsuarioService --> UsuarioFacadeBackend
+
+UsuarioFacadeBackend --> UsuarioController
+
+UsuarioController --> UsuarioApiService : HTTP 201
+
+UsuarioApiService --> UsuarioFacade
+
+UsuarioFacade --> UsuarioPageComponent
+
+UsuarioPageComponent --> Usuario : Registro exitoso
+
+@enduml
